@@ -1,0 +1,83 @@
+{
+  "projectType": "general",
+  "projectName": "Elden Ring Debug Tool",
+  "projectDescription": "A WPF desktop application for testing and debugging Elden Ring mods, providing features like item spawning, param editing, player/enemy stat manipulation, grace warping, event flag management, and customizable hotkeys.",
+  "theme": "aspen",
+  "primaryColor": "#94cb04",
+  "lightColor": "#545454",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/item-spawning",
+              "features/params",
+              "features/player-and-target",
+              "features/grace-management",
+              "features/debug-and-cheats",
+              "features/misc-and-events"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/settings",
+              "configuration/hotkeys",
+              "configuration/resource-files"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "advanced/advanced-usage",
+              "advanced/mod-resources",
+              "advanced/building",
+              "advanced/troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Spawn any item in the game with configurable quantity, upgrade level, and ash of war",
+    "View and edit in-memory game params (weapons, spells, enemies, etc.) with row/field search",
+    "Monitor and modify player stats (HP, FP, stamina, name, clear count)",
+    "Target and lock enemy stats including HP, FP, and stamina",
+    "Manage Sites of Grace — unlock, warp to any grace, set last grace",
+    "Enable and disable game event flags by ID",
+    "Cheats including map-in-combat toggle and forced weather control",
+    "Customizable global hotkeys for all tab actions",
+    "View and perform player gestures",
+    "Edit player face/appearance data",
+    "Support for Seamless Co-op and Convergence mod resource files",
+    "DLC (Shadow of the Erdtree) support with toggle to hide DLC content",
+    "Dockable, resizable tab panels for flexible workspace layout"
+  ],
+  "publicApiSurface": [
+    "ParamViewViewModel — browse and edit game params (rows, fields)",
+    "InventoryViewViewModel — view player inventory and storage",
+    "ItemGibViewViewModel — spawn items with quantity/upgrade/ash selection",
+    "PlayerViewViewModel — read/write player stats and lock values",
+    "TargetViewViewModel — read/write targeted enemy stats",
+    "GraceViewViewModel — manage Sites of Grace and warp",
+    "MiscViewViewModel — enable/disable/check event flags",
+    "DebugViewViewModel — enable map in combat, force weather type",
+    "HotKeyViewViewModel — configure and manage global hotkeys",
+    "GestureViewViewModel — play gestures",
+    "FaceViewViewModel — edit player appearance",
+    "SettingsViewViewModel — configure tool settings (spawn untradeable, load timeout, DLC visibility)"
+  ]
+}

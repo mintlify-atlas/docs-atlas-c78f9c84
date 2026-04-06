@@ -1,0 +1,131 @@
+---
+title: "Hotkeys"
+description: "Bind global keyboard shortcuts to frequently used commands so they fire even when the tool doesn't have focus."
+---
+
+The **Hotkeys** tab lets you assign global keyboard shortcuts to commands across all tabs in the debug tool. Once bound, a hotkey fires system-wide — you can trigger commands while Elden Ring has focus without switching back to the tool.
+
+<Warning>
+  Hotkeys do not persist between sessions at this time. You will need to re-bind them each time you launch the tool. This is a known issue and will be resolved in a future release.
+</Warning>
+
+---
+
+## Enabling hotkeys
+
+Hotkeys have a master switch that must be on before any bindings will fire.
+
+<Steps>
+  <Step title="Open the Settings tab">
+    Click the **Settings** tab in the debug tool.
+  </Step>
+  <Step title="Enable the master switch">
+    Check **Enable Hotkeys**. The toggle is also available at the top of the **Hotkeys** tab itself — both controls are in sync.
+  </Step>
+  <Step title="Assign bindings in the Hotkeys tab">
+    Switch to the **Hotkeys** tab and bind the commands you want.
+  </Step>
+</Steps>
+
+<Note>
+  When **Enable Hotkeys** is off, no hotkeys fire even if bindings are configured. This is useful for temporarily disabling all shortcuts without clearing them.
+</Note>
+
+---
+
+## Assigning a hotkey
+
+Commands in the Hotkeys tab are grouped by the tab they belong to. To bind a command:
+
+<Steps>
+  <Step title="Find the command">
+    Scroll through the list or type in the search box to filter by command name or group name.
+  </Step>
+  <Step title="Click the binding field">
+    Click the key binding field next to the command you want to assign. It will enter a listening state.
+  </Step>
+  <Step title="Press your key combination">
+    Press the key or key combination you want to assign. The binding is registered immediately.
+  </Step>
+</Steps>
+
+<Tip>
+  Use the search box at the top of the Hotkeys tab to filter commands by name or by the tab they belong to. Searching "Grace" shows only grace-related commands, for example.
+</Tip>
+
+---
+
+## Bindable commands
+
+Commands are organized by the tab they affect. The most commonly bound commands are:
+
+<AccordionGroup>
+  <Accordion title="Grace view">
+    | Command | Description |
+    |---|---|
+    | **WarpLast** | Warps to the currently set last-rested grace. Equivalent to clicking **Warp Last** in the Grace tab. Useful during repeated testing of a specific area. |
+  </Accordion>
+
+  <Accordion title="Item Gib view">
+    | Command | Description |
+    |---|---|
+    | **GibItem** | Spawns the currently selected item with the configured options. Lets you stay in Elden Ring and trigger a spawn without alt-tabbing to click **Create**. |
+  </Accordion>
+
+  <Accordion title="Debug view">
+    | Command | Description |
+    |---|---|
+    | **EnableMapInCombat** | Toggles the ability to open the map while in combat. |
+    | **ForceWeather** | Applies the selected weather preset immediately. |
+  </Accordion>
+
+  <Accordion title="Param view">
+    | Command | Description |
+    |---|---|
+    | **SaveParam** | Saves the currently loaded param to the game's capture directory. |
+    | **ResetParam** | Resets the current param back to the values it had when the tool first connected. |
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## How global hotkeys work
+
+Hotkeys are registered at the operating system level using the Windows global hotkey API. This means:
+
+- They fire regardless of which window has focus — including while Elden Ring is fullscreen.
+- They are active as long as the debug tool is running and **Enable Hotkeys** is on.
+- Conflicts with other applications that use the same key combination are possible. If a binding doesn't fire, check whether another application has claimed it.
+
+<Info>
+  The hotkey system is built on [GlobalHotkeys](https://github.com/mrousavy/Hotkeys) by Marc Rousavy. It registers each binding with Windows directly, so you do not need to keep the tool window focused.
+</Info>
+
+---
+
+## Known limitations
+
+<AccordionGroup>
+  <Accordion title="Hotkeys don't save between sessions">
+    This is a known issue. Bindings are held in memory for the duration of the session but are not written to the settings file. You need to re-assign them each time you launch the tool. A fix is planned for a future release.
+  </Accordion>
+  <Accordion title="Key conflicts with other software">
+    If another running application has registered the same key combination as a global hotkey, your binding may not fire. Try a different combination, or close the conflicting application.
+  </Accordion>
+  <Accordion title="Hotkeys require the tool to be running">
+    Bindings are only active while the debug tool process is alive. Closing the tool removes all registered hotkeys from the system.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Settings" icon="gear" href="/configuration/settings">
+    Enable or disable the hotkey master switch and other tool-wide preferences.
+  </Card>
+  <Card title="Debug and cheats" icon="bug" href="/features/debug-and-cheats">
+    Commands available in the Debug tab, several of which are hotkey-bindable.
+  </Card>
+</CardGroup>

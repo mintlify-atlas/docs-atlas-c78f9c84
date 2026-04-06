@@ -1,0 +1,86 @@
+---
+title: "Mod resource packs"
+description: "Community resource expansions that add item lists and param data for overhaul mods like Convergence and Seamless Co-op."
+---
+
+Mod resource packs extend the tool with item definitions, param pointers, and row names for overhaul mods. They drop into the `Resources/` folder inside your tool directory.
+
+## Available resource packs
+
+### Seamless Co-op (built-in, disabled by default)
+
+The Seamless Co-op items are included with the tool but commented out. To enable them:
+
+<Steps>
+  <Step title="Open ItemCategories.txt">
+    Navigate to `Resources/ItemCategories.txt` inside the tool folder and open it in a text editor.
+  </Step>
+  <Step title="Uncomment the Seamless Co-op line">
+    Find line 10:
+    ```text
+    //0x40000000 false Items/Goods/SeamlessCoop.txt Seamless Coop
+    ```
+    Remove the leading `//`:
+    ```text
+    0x40000000 false Items/Goods/SeamlessCoop.txt Seamless Coop
+    ```
+  </Step>
+  <Step title="Restart the tool">
+    Close and relaunch Elden Ring Debug Tool. A **Seamless Coop** category will appear in the Item Gib tab.
+  </Step>
+</Steps>
+
+### Elden Ring Reforged (ERR) (built-in, disabled by default)
+
+ERR items are also included and commented out in `ItemCategories.txt`. Uncomment the ERR line the same way as Seamless Co-op to enable that category.
+
+### Convergence mod expansion
+
+The [Convergence expansion pack](https://www.nexusmods.com/eldenring/mods/3521) by [Oravex02](https://www.nexusmods.com/eldenring/users/140263078) adds items and data for the Convergence overhaul mod.
+
+<Steps>
+  <Step title="Download the expansion">
+    Download the resource pack from the Nexus Mods page linked above.
+  </Step>
+  <Step title="Extract into the Resources folder">
+    Extract the archive contents into the `Resources/` folder of your tool installation, merging with the existing files.
+  </Step>
+  <Step title="Update ItemCategories.txt if needed">
+    If the pack includes new item categories, add or uncomment the relevant lines in `ItemCategories.txt`.
+  </Step>
+  <Step title="Restart the tool">
+    Relaunch the tool to pick up the new categories and item definitions.
+  </Step>
+</Steps>
+
+## Creating your own resource pack
+
+You can create a resource pack for any mod that adds items or changes params.
+
+### Item definitions
+
+1. Create a `.txt` file in `Resources/Items/<Category>/` listing item IDs, one per line.
+2. Add an entry to `Resources/ItemCategories.txt` in the format:
+   ```
+   CategoryID Untradeable Items/YourCategory/YourFile.txt Display Name
+   ```
+   Set `Untradeable` to `true` if the items should only appear when Spawn Untradeable is enabled, or `false` to always show them.
+
+### Param data
+
+- **Defs** — place FXML paramdef files in `Resources/Params/Defs/`
+- **Pointers** — add a pointer file in `Resources/Params/Pointers/` with `Offset:Name` entries
+- **Names** — add row name files in `Resources/Params/Names/<ParamName>.txt`
+
+<Tip>
+  You can organize multiple pointer files by mod or by category. The tool merges all `.txt` files in the Pointers directory automatically.
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="Resource files reference" icon="folder-open" href="/configuration/resource-files">
+    Full reference for all resource file formats
+  </Card>
+  <Card title="Advanced usage" icon="terminal" href="/advanced/advanced-usage">
+    Param pointer format and row name details
+  </Card>
+</CardGroup>

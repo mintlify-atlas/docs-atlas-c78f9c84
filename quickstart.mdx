@@ -1,80 +1,49 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: "Quick start"
+description: "Connect Elden Ring Debug Tool to a running game and spawn your first item."
 ---
 
-## Get started in three steps
+## Connect and spawn your first item
 
-Get your documentation site running locally and make your first customization.
+<Steps>
+  <Step title="Disable EAC and launch Elden Ring">
+    Use [Luke Yui's Offline Launcher](https://www.nexusmods.com/eldenring/mods/98) or another offline launcher to start Elden Ring with Easy Anti-Cheat disabled. Do not launch the game through Steam directly.
+  </Step>
+  <Step title="Load into a character">
+    At the main menu, select a character and load into the game world. The tool cannot connect while you are on the title screen or character select screen — the game process must have a loaded character.
+  </Step>
+  <Step title="Launch Elden Ring Debug Tool">
+    Run `Elden Ring Debug Tool.exe`. If you installed it correctly, the window will open and begin polling for the game process.
 
-### Step 1: Set up your local environment
+    <Tip>
+      If the tool does not connect, close it and relaunch it as administrator. Right-click the executable and select **Run as administrator**.
+    </Tip>
+  </Step>
+  <Step title="Wait for the status indicator to turn green">
+    The bottom status bar shows the current process ID and whether the game is loaded. The tool polls for the Elden Ring process every 5 seconds. Once connected, the process ID indicator turns green. A second indicator shows whether a character is loaded into the game world.
+  </Step>
+  <Step title="Confirm Spawn Untradeable is enabled">
+    Open the **Settings** tab and verify that **Spawn Untradeable** is checked. This option is enabled by default and allows you to spawn items that cannot normally be shared in multiplayer, including most equipment and consumables.
+  </Step>
+  <Step title="Spawn an item">
+    Open the **Item Gib** tab. Select a category from the dropdown, type a search term to filter the list, select the item you want, and click **Create**. The item is added directly to your character's inventory.
+  </Step>
+</Steps>
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 2: Deploy your changes
-
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
-
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
-
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 3: Go live
-
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+<Note>
+  The bottom status bar always shows the current process ID and a **Game Loaded** indicator. If **Game Loaded** shows red, return to the game and make sure you are loaded into a character — not sitting on the title screen or in the main menu.
+</Note>
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
-
-<CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+<CardGroup cols={3}>
+  <Card title="Item spawning" icon="box-open" href="/features/item-spawning">
+    Spawn items with custom quantity, upgrade level, and ash of war.
+  </Card>
+  <Card title="Params" icon="sliders" href="/features/params">
+    Read and edit in-memory game params live without restarting.
+  </Card>
+  <Card title="Grace management" icon="map-location-dot" href="/features/grace-management">
+    Unlock, warp to, and manage Sites of Grace across the map.
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>

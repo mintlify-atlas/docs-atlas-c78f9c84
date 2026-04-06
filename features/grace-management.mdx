@@ -1,0 +1,94 @@
+---
+title: "Grace management"
+description: "Unlock, warp to, and manage Sites of Grace — individually or in bulk — organized by continent and hub area."
+---
+
+The **Grace** tab gives you direct control over which Sites of Grace are unlocked, lets you warp to any grace instantly, and lets you set your last-rested grace (the spawn point used when loading in).
+
+<Warning>
+  Warping to graces that require prerequisite story events to be completed (such as graces locked behind boss kills or NPC interactions) can put your save into an unexpected state. Using this tool to skip progression steps may result in a ban. Only use offline.
+</Warning>
+
+---
+
+## The grace list
+
+Sites of Grace are displayed in a hierarchical list grouped first by **continent** (e.g., Lands Between, Shadow Realm) and then by **hub area** (e.g., Limgrave, Stormhill, Liurnia of the Lakes).
+
+Each entry shows:
+- The grace name
+- A checkbox indicating whether the grace is currently unlocked
+- The **Warp** button to teleport to that grace immediately
+
+The list updates live — toggling a grace's checkbox writes the change to game memory instantly via the event flag system.
+
+---
+
+## Unlocking graces
+
+<Tabs>
+  <Tab title="Individual graces">
+    Check or uncheck the checkbox next to a grace to toggle its unlock state. The change takes effect immediately. Unlocked graces appear at the Site of Grace fast travel menu in-game.
+  </Tab>
+  <Tab title="Bulk unlock (all graces)">
+    Click **Manage All Graces** to open a prompt that lets you unlock or lock every grace in the game at once. Use this to instantly unlock all fast travel points for testing.
+  </Tab>
+  <Tab title="Bulk unlock (hub graces)">
+    Click **Manage All Hubs** to toggle unlock state for all graces within a specific hub area. This is more granular than unlocking everything at once.
+  </Tab>
+</Tabs>
+
+---
+
+## Warping
+
+### Warp to any grace
+
+Select a grace in the list and click **Warp** to teleport there immediately. The warp executes the same in-game warp function used by the fast travel menu — animations and load transitions occur normally.
+
+### Warp Last
+
+Click **Warp Last** to warp to whichever grace is currently set as the last-rested grace. This mirrors pressing "Return to last grace" from the in-game menu.
+
+<Tip>
+  **Warp Last** is bindable to a hotkey from the **Hotkeys** tab, making it fast to re-enter an area during repeated testing.
+</Tip>
+
+---
+
+## Setting the last grace
+
+The **last grace** determines where the player spawns when loading in from the main menu. Two ways to change it:
+
+<AccordionGroup>
+  <Accordion title="Set Grace button">
+    Select a grace in the list and click **Set Grace** to designate it as the last-rested grace without warping. The current last grace is highlighted in the list.
+  </Accordion>
+  <Accordion title="Quick Select Bonfire mode">
+    Enable **Quick Select Bonfire** to make any selection in the grace list immediately set that grace as the last-rested grace. This is the fastest way to cycle through potential spawn points during level testing — just click a grace name to set it.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Searching graces
+
+Type in the search box to filter the grace list by name. The filter is case-insensitive and matches any part of the grace name. When the search is active:
+
+- The list collapses to show only matching graces.
+- The hub/continent grouping is preserved for matching entries.
+- Clearing the search restores the full list.
+
+<Note>
+  When the search box contains text, the **Quick Select Bonfire** auto-reload behavior is suppressed to avoid jumping the selection while you are typing.
+</Note>
+
+---
+
+## DLC graces (Shadow of the Erdtree)
+
+Graces from the Shadow of the Erdtree DLC are included in the list but are **hidden by default**. To show them, disable the **Hide DLC** setting.
+
+<Info>
+  The **Hide DLC** setting is controlled from the **Settings** tab. Changing it refreshes both the grace list and the hub list immediately.
+</Info>

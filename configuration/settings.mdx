@@ -1,0 +1,118 @@
+---
+title: "Settings"
+description: "Configure tool behavior — item safety filters, hotkey master switch, load timeouts, and more — from the Settings tab."
+---
+
+The **Settings** tab controls global behavior for the debug tool. Changes take effect immediately and are saved automatically to `ERDebug.settings.json` in the tool's directory when the application exits.
+
+<Info>
+  Settings are stored in a portable JSON file next to the tool executable. You can back up or share your configuration by copying `ERDebug.settings.json`.
+</Info>
+
+---
+
+## Available settings
+
+<AccordionGroup>
+  <Accordion title="Spawn Untradeable" defaultOpen={true}>
+    **Type:** toggle — **Default:** on
+
+    Controls whether items that cannot be traded in multiplayer are available in the Item Gib tab. This includes cut content, quest items, and other items that the game blocks from being dropped or shared with other players.
+
+    - **On (default):** the full item list is shown, including untradeable items.
+    - **Off:** the item list is restricted to multiplayer-safe items only. Use this when doing bulk spawns and you want to avoid accidentally adding items that could flag an anti-cheat system.
+
+    <Warning>
+      Do not spawn untradeable or cut-content items while connected online, even with EAC bypassed. Restore a clean, pre-tool save before going back to multiplayer or online mode.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="Edit Inventory Counts">
+    **Type:** toggle — **Default:** off
+
+    Enables direct editing of item quantities in the **Inventory** tab. When turned on, the count field for each inventory slot becomes editable — click a count to modify it in place.
+
+    When off, the Inventory tab is read-only and shows a live view of your inventory without allowing modifications.
+
+    <Tip>
+      Use this in combination with Item Gib to fine-tune stack sizes after spawning. For example, spawn a consumable and then lower the count to a specific value.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Enable Hotkeys">
+    **Type:** toggle — **Default:** off
+
+    Master switch for all global hotkey bindings. When disabled, no hotkeys fire regardless of what is configured in the **Hotkeys** tab. When enabled, all configured hotkey bindings become active system-wide.
+
+    This setting is mirrored in the **Hotkeys** tab — toggling it in either location updates the other.
+
+    <Note>
+      Disabling hotkeys here is the fastest way to pause all bindings without having to clear them individually. Re-enabling restores all previously configured bindings.
+    </Note>
+  </Accordion>
+
+  <Accordion title="Load Timeout">
+    **Type:** time span
+
+    How long the tool waits when attaching to the Elden Ring process before giving up. If the tool consistently fails to connect on your machine, increasing this value gives it more time to complete the attachment.
+
+    Relevant on slower machines or when Elden Ring is still loading in the background when the debug tool is launched.
+  </Accordion>
+
+  <Accordion title="Hide DLC">
+    **Type:** toggle
+
+    Hides Shadow of the Erdtree graces and DLC-specific content from the **Grace** tab. The tool automatically sets this based on whether the DLC is detected as available when it connects to the game.
+
+    You can override it manually:
+
+    - **On:** DLC graces are hidden from the grace list and hub list.
+    - **Off:** DLC graces appear alongside base-game graces.
+
+    <Info>
+      Changing **Hide DLC** refreshes the grace list immediately — you do not need to reconnect or restart.
+    </Info>
+  </Accordion>
+
+  <Accordion title="Show Warning">
+    **Type:** toggle — **Default:** on
+
+    Controls whether the startup safety warning dialog is shown each time the tool launches. The warning reminds you to disable EAC, avoid going online with a tool-modified save, and back up your save files.
+
+    Uncheck this once you are familiar with the risks and no longer need the reminder on every launch.
+
+    <Warning>
+      Even with this dialog disabled, the risks are real. Always restore a clean save before going online and always run the tool with EAC disabled.
+    </Warning>
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Settings file
+
+All settings are persisted to `ERDebug.settings.json` in the same directory as the tool executable. The file is written when the application exits normally.
+
+```text ERDebug.settings.json location
+<tool directory>/
+├── Elden Ring Debug Tool.exe
+├── ERDebug.settings.json   ← settings are stored here
+└── Resources/
+```
+
+<Note>
+  If the tool is force-closed (e.g., via Task Manager) without a clean exit, the settings file may not be updated. Any changes made in that session will be lost.
+</Note>
+
+---
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Hotkeys" icon="keyboard" href="/configuration/hotkeys">
+    Configure global keyboard shortcuts for frequently used commands.
+  </Card>
+  <Card title="Item spawning" icon="box-open" href="/features/item-spawning">
+    How the Spawn Untradeable setting affects the Item Gib tab.
+  </Card>
+</CardGroup>

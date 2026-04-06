@@ -1,0 +1,180 @@
+---
+title: "Resource files"
+description: "Customize item lists, param definitions, row names, and more by editing the text and XML files in the Resources/ directory."
+---
+
+The `Resources/` directory inside the debug tool folder contains the data files that drive item categories, param loading, and row names. Editing these files lets you add third-party mod items, expose hidden categories, tune which params are loaded, and annotate param rows with human-readable names — no recompilation required.
+
+```text Resources/ structure
+<tool directory>/
+└── Resources/
+    ├── ItemCategories.txt
+    ├── WatchList.txt
+    ├── Items/
+    │   ├── Weapons/
+    │   ├── Armor/
+    │   ├── Goods/
+    │   │   └── SeamlessCoop.txt
+    │   └── ...
+    └── Params/
+        ├── Defs/          ← FXML paramdef files
+        ├── Pointers/      ← param pointer offset files
+        └── Names/         ← human-readable row name files
+```
+
+---
+
+## ItemCategories.txt
+
+This file controls which item categories appear in the **Item Gib** tab. Each non-commented line defines one category that the tool loads on startup.
+
+### Line format
+
+```text
+CategoryID  Untradeable  ItemsFile  CategoryName
+```
+
+| Field | Description |
+|---|---|
+| `CategoryID` | Hex ID used internally by the tool to identify the category. |
+| `Untradeable` | `true` if items in this category are untradeable in multiplayer; `false` if they are safe to share. |
+| `ItemsFile` | Relative path to the item list file inside `Resources/`. |
+| `CategoryName` | Display name shown in the Item Gib category list. |
+
+Lines starting with `//` are comments — they are ignored when the tool loads. Removing the `//` from a line enables that category.
+
+### Example: enabling Seamless Co-op items
+
+The Seamless Co-op item category ships commented out. To enable it:
+
+<Steps>
+  <Step title="Open ItemCategories.txt">
+    Navigate to `Resources/` in the debug tool directory and open `ItemCategories.txt` in any text editor.
+  </Step>
+  <Step title="Find the Seamless Co-op line">
+    Look for line 10:
+
+    ```text
+    //0x40000000 false Items/Goods/SeamlessCoop.txt Seamless Coop
+    ```
+  </Step>
+  <Step title="Uncomment the line">
+    Remove the leading `//` so the line reads:
+
+    ```text
+    0x40000000 false Items/Goods/SeamlessCoop.txt Seamless Coop
+    ```
+  </Step>
+  <Step title="Save the file and restart the tool">
+    Save `ItemCategories.txt` and relaunch the debug tool. A **Seamless Coop** category now appears in the Item Gib category list. Select it to access the four items added by the Seamless Co-op mod, then click **Create** to spawn whichever you need.
+  </Step>
+</Steps>
+
+<Note>
+  The `false` flag on the Seamless Co-op line means these items are treated as multiplayer-safe. They will appear in Item Gib even when **Spawn Untradeable** is off.
+</Note>
+
+---
+
+## Items/ directory
+
+Text files inside `Items/` list the item IDs for each category. `ItemCategories.txt` references these files by relative path. You can add your own item list files here and register them in `ItemCategories.txt` to create custom categories.
+
+Each line in an item list file contains one item ID. The tool reads all IDs from the file and maps them to the names loaded from game memory or param data.
+
+<Tip>
+  Mod expansions like [Convergence](https://www.nexusmods.com/eldenring/mods/3521) ship their own resource folder that you drop into the debug tool directory. This adds new item files and `ItemCategories.txt` entries automatically.
+</Tip>
+
+---
+
+## Params/Defs/
+
+FXML paramdef files that describe the structure of each param (field names, types, bit widths, etc.). The tool reads these to know how to parse and display a param's rows.
+
+**A param will only load if a matching paramdef file exists in this directory.** If you find that a param is missing from the Param tab, check whether its `.xml` def file is present here.
+
+<Info>
+  Paramdef files follow the SoulsFormats FXML schema. If you have a custom param added by a mod and a corresponding paramdef, drop the def file here and add a pointer entry to make it available in the tool.
+</Info>
+
+---
+
+## Params/Pointers/
+
+Text files listing the memory pointer offsets that the tool uses to locate each param at runtime. You can have multiple pointer files — the tool reads all of them and merges the results into the param list.
+
+### Line formats
+
+```text
+Offset:Name
+```
+
+Use this when the param has its own unique paramdef.
+
+```text
+Offset:Name:ParamDefName
+```
+
+Use this when the param shares a paramdef with another param. The third field tells the tool which def file to look up.
+
+### Example
+
+```text pointer-offsets.txt
+0x3D4DC30:SpEffectParam
+0x3D4D9A0:AtkParam_Pc
+0x3D4D9A0:AtkParam_Npc:AtkParam_Pc
+```
+
+In the third line, `AtkParam_Npc` shares the `AtkParam_Pc` paramdef.
+
+<Note>
+  Both a Defs entry and a Pointers entry are required for a param to appear. If either is missing, the param is silently skipped.
+</Note>
+
+---
+
+## Params/Names/
+
+Text files that map param row IDs to human-readable names. The tool displays these names in the row list instead of the raw numeric ID.
+
+- **File naming:** the file name must exactly match the param name (e.g., `SpEffectParam.txt` for the `SpEffectParam` param).
+- **Line format:** one `ID:Name` pair per line.
+- **Fallback:** if no names file exists for a param, rows are displayed by their numeric Row ID.
+
+### Example
+
+```text SpEffectParam.txt
+100:Poison (Light)
+101:Poison (Medium)
+102:Poison (Heavy)
+4000:Bleed buildup
+```
+
+<Tip>
+  The community-maintained name files bundled with the tool are a good starting point. If you are working with a custom param, create a matching names file to make row navigation much faster.
+</Tip>
+
+---
+
+## WatchList.txt
+
+A JSON file that stores the event flag watch list used by the **Misc** tab. The tool writes this file automatically whenever you save the watch list from the UI — you do not need to edit it manually.
+
+You can back it up alongside `ERDebug.settings.json` to preserve your watch list across tool reinstalls.
+
+---
+
+## Related pages
+
+<CardGroup cols={3}>
+  <Card title="Item spawning" icon="box-open" href="/features/item-spawning">
+    How ItemCategories.txt and item files drive the Item Gib tab.
+  </Card>
+  <Card title="Params" icon="table" href="/features/params">
+    How Defs, Pointers, and Names files affect the Param tab.
+  </Card>
+  <Card title="Settings" icon="gear" href="/configuration/settings">
+    Tool-wide preferences including Spawn Untradeable.
+  </Card>
+</CardGroup>

@@ -1,0 +1,118 @@
+---
+title: "Item spawning"
+description: "Give yourself any item in the game — weapons, spells, consumables, armor, and more — directly into your inventory."
+---
+
+The **Item Gib** tab and the **Inventory** tab work together: Item Gib lets you configure and spawn items, while Inventory lets you inspect what you currently hold.
+
+<Warning>
+  Enable EAC bypass (e.g., [Luke Yui's Offline Launcher](https://www.nexusmods.com/eldenring/mods/98)) before using this tool. Spawning items while connected to FromSoftware's servers risks a ban. Always restore a clean save before going online.
+</Warning>
+
+## Item Gib tab
+
+### Selecting an item
+
+<Steps>
+  <Step title="Choose a category">
+    Select an item category from the left-hand list (Weapons, Armor, Ashes of War, Goods, etc.). The item list on the right updates to show only items in that category.
+  </Step>
+  <Step title="Search for an item">
+    Type in the search box to filter items by name. The filter is case-insensitive and matches any substring of the item name.
+  </Step>
+  <Step title="Select the item">
+    Click an item in the list to select it. The configuration panel below updates with the appropriate options for that item type.
+  </Step>
+  <Step title="Spawn the item">
+    Click **Create** to add the item to your inventory with the configured options.
+  </Step>
+</Steps>
+
+<Tip>
+  Check **Search All** to search across every item category simultaneously instead of restricting results to the selected category. This is the fastest way to find an item when you don't know which category it belongs to.
+</Tip>
+
+### Configuring the spawn
+
+<AccordionGroup>
+  <Accordion title="Quantity">
+    Set how many copies of the item to spawn. The maximum allowed value is enforced per-item by the game (e.g., consumables cap at their natural stack size). When **Max** is checked, quantity is automatically set to the item's maximum.
+  </Accordion>
+  <Accordion title="Upgrade level (weapons only)">
+    Choose the upgrade level (+0 through +25 for standard weapons, +0 through +10 for somber weapons). The maximum is enforced per weapon. When **Max** is checked, the upgrade level is set to the weapon's maximum automatically.
+  </Accordion>
+  <Accordion title="Ash of War (Gem) — non-unique weapons only">
+    The **Ash** dropdown lets you pick an Ash of War (Smithing Stone Gem) to apply to the weapon. This is only available for weapons that can equip ashes — unique/boss weapons do not show this option. Changing the Ash also updates the **Infusion** dropdown to show only the infusion types that gem supports.
+  </Accordion>
+  <Accordion title="Max checkbox">
+    When **Max** is checked, both quantity and upgrade level are set to their per-item maximums automatically when you select an item. Uncheck it to set custom values manually.
+  </Accordion>
+</AccordionGroup>
+
+### Spawn Untradeable setting
+
+The **Spawn Untradeable** option (found in the **Settings** tab) controls whether items that are not multiplayer-safe can be spawned. It is **enabled by default**.
+
+<Info>
+  "Untradeable" items are those that cannot be dropped or shared with other players in multiplayer sessions. Many quest items, maps, and cut-content items fall into this category. Spawning them is safe for offline testing but should not be done while connected online.
+</Info>
+
+When **Spawn Untradeable** is disabled, the item list is restricted to only multiplayer-safe items. This is useful when doing a large batch of item spawns and you want to avoid accidentally adding non-safe items.
+
+---
+
+## Inventory tab
+
+The **Inventory** tab shows a live view of your character's current inventory and chest storage.
+
+### Viewing inventory and storage
+
+<Tabs>
+  <Tab title="Inventory">
+    The default view lists every item currently held by the player. Each row shows the item name, category, item ID, and quantity. The count updates automatically as items are added or removed.
+  </Tab>
+  <Tab title="Storage">
+    Toggle **Show Storage** to switch the list to chest storage contents. The same filtering and search apply. Storage entry count is shown separately from inventory count.
+  </Tab>
+</Tabs>
+
+### Filtering
+
+Type in the search box to filter the list. The filter matches against:
+
+- Item name
+- Item category
+- Item ID (numeric)
+- Quantity
+
+### Inventory capacity
+
+The panel displays your current inventory slot usage against the game's limits — both normal item slots and special item slots (key items, ashes, etc.) are tracked separately.
+
+---
+
+## DLC items
+
+DLC items from **Shadow of the Erdtree** were added in version **0.8.6.0**. They appear in their respective categories alongside base-game items and can be spawned the same way.
+
+<Warning>
+  Event flags for DLC items — including DLC map fragments — do not work yet. Spawning a DLC map item will add it to your inventory, but it will not automatically trigger the associated discovery event flag.
+</Warning>
+
+---
+
+## Seamless Co-op items
+
+The tool includes optional support for items added by the Seamless Co-op mod.
+
+<Steps>
+  <Step title="Open the item categories file">
+    Navigate to the `Resources/` folder inside the debug tool directory and open `ItemCategories.txt` in a text editor.
+  </Step>
+  <Step title="Uncomment the Seamless Co-op line">
+    Find the line that reads `//0x40000000 false Items/Goods/SeamlessCoop.txt Seamless Coop` (line 10) and remove the leading `//`.
+  </Step>
+  <Step title="Restart the debug tool">
+    Save the file and relaunch the tool. A **Seamless Coop** category will now appear in the Item Gib category list.
+  </Step>
+</Steps>

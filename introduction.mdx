@@ -1,0 +1,45 @@
+---
+title: "Introduction"
+description: "Elden Ring Debug Tool is a WPF desktop application for testing and debugging mods in Elden Ring. It connects to a live game process and gives you real-time control over items, params, event flags, and Sites of Grace."
+---
+
+## What is Elden Ring Debug Tool?
+
+Elden Ring Debug Tool is a Windows desktop application that attaches to a running Elden Ring process and lets you inspect and modify game state in real time. It is aimed at mod developers who need to test changes without repeatedly restarting the game or manually hunting for items and params in a save editor.
+
+The tool is built on WPF and .NET 6, and communicates with the game through memory reading and writing via a custom hook library.
+
+## Key use cases
+
+- **Item testing** — Spawn any item in the game with custom quantity, upgrade level, and ash of war directly into your character's inventory.
+- **Param editing** — Read and modify in-memory game params (weapon stats, spell data, enemy behavior, etc.) live without reloading the game.
+- **Event flags** — Set and clear event flags by ID to test questline states, unlock map fragments, or trigger scripted sequences.
+- **Grace management** — Unlock, warp to, or lock any Site of Grace on the map, and set your last-rested grace to a specific location.
+
+<Warning>
+  **Back up your saves before using this tool.** Do not go online — including co-op or PvP — after using it with a modified character. Restore your original save files before connecting to multiplayer. Skipping ahead in the game (for example, warping to a grace you haven't unlocked or killing a boss you haven't reached) can result in a ban.
+</Warning>
+
+## Requirements
+
+<Info>
+  The following must be installed before you can run Elden Ring Debug Tool:
+
+  - [.NET 6 Desktop Runtime x64](https://download.visualstudio.microsoft.com/download/pr/f13d7b5c-608f-432b-b7ec-8fe84f4030a1/5e06998f9ce23c620b9d6bac2dae6c1d/windowsdesktop-runtime-6.0.4-win-x64.exe)
+  - [.NET Framework 4.6.1](https://www.microsoft.com/en-us/download/details.aspx?id=48130)
+  - [Visual C++ Redistributable x64 for Visual Studio 2013](https://www.microsoft.com/en-gb/download/details.aspx?id=40784)
+</Info>
+
+## Next steps
+
+<CardGroup cols={3}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install dependencies and download the latest release.
+  </Card>
+  <Card title="Quick start" icon="rocket" href="/quickstart">
+    Connect the tool to Elden Ring and spawn your first item.
+  </Card>
+  <Card title="Item spawning" icon="box-open" href="/features/item-spawning">
+    Learn how the Item Gib tab works and how to customize item categories.
+  </Card>
+</CardGroup>

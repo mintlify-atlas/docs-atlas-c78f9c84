@@ -1,0 +1,97 @@
+---
+title: "Advanced usage"
+description: "Power-user workflows for param editing, regulation.bin decryption, and custom resource files."
+---
+
+## Param loading requirements
+
+For a param to appear in the Param tab, two files must both exist:
+
+1. A paramdef at `Resources/Params/Defs/<ParamName>.xml` — defines the fields and types for that param
+2. An entry in one of the pointer files at `Resources/Params/Pointers/` — tells the tool where in memory to find the param
+
+If either file is missing, the param silently skips loading. This is by design — it prevents crashes from undefined params.
+
+## Pointer file format
+
+Each line in a Pointers file follows this format:
+
+```
+Offset:Name
+```
+
+For params that share a paramdef with another param, use the three-field form:
+
+```
+Offset:Name:ParamDefName
+```
+
+The tool reads every `.txt` file in `Resources/Params/Pointers/` and merges them all. You can organize params across as many files as you like — region, category, mod-specific, etc.
+
+**Example:**
+
+```text Resources/Params/Pointers/weapons.txt
+0x3D5E8B0:EquipParamWeapon
+0x3D5EAC8:EquipParamCustomWeapon:EquipParamWeapon
+```
+
+## Row names
+
+By default, param rows display their numeric Row ID. To add human-readable names, create a text file in `Resources/Params/Names/` with the exact same name as the param.
+
+**Format:** one entry per line — `RowID Name`
+
+```text Resources/Params/Names/SpEffectParam.txt
+50 Poisoned
+100 Scarlet Rot
+400000 Godrick's Great Rune
+```
+
+If a row ID has no entry in the names file, it falls back to showing the Row ID. The tool also reads string values from game memory when available, which takes priority over the names file.
+
+## Saving params to disk
+
+After editing a param, use the **Save Param** button to write it to disk. Params are saved using the game's own built-in save function to:
+
+```
+<Elden Ring install parent directory>\ELDEN RING\capture\param\
+```
+
+<Note>
+  The `capture/param` folder is created automatically the first time you save. The saved `.bin` file uses the same format the game expects.
+</Note>
+
+## Decrypting regulation.bin
+
+Drag and drop your `regulation.bin` file onto the tool's executable (`.exe`) to decrypt it in-place. Once decrypted:
+
+<Steps>
+  <Step title="Rename the file">
+    Ensure the file name has correct capitalization to match what Yabber expects.
+  </Step>
+  <Step title="Unpack with Yabber">
+    Use [Yabber](https://github.com/JKAnderson/Yabber/releases) to unpack the regulation file into individual param `.bin` files.
+  </Step>
+  <Step title="Replace the edited param">
+    Copy the param file you saved from the tool's capture folder and replace the matching file in the unpacked regulation folder.
+  </Step>
+  <Step title="Repack with Yabber">
+    Repack the folder back into `regulation.bin` using Yabber.
+  </Step>
+  <Step title="Re-encrypt (optional)">
+    You can drag the repacked file back onto the tool's executable to re-encrypt it. This step is optional — the game accepts unencrypted regulation files in some setups.
+  </Step>
+</Steps>
+
+<Warning>
+  Only do this offline with EAC disabled. Never distribute regulation.bin edits for use in multiplayer.
+</Warning>
+
+<CardGroup cols={2}>
+  <Card title="Resource files" icon="folder-open" href="/configuration/resource-files">
+    Learn how to customize item lists and param definitions
+  </Card>
+  <Card title="Param editor" icon="sliders" href="/features/params">
+    How to use the Param tab to view and edit game data
+  </Card>
+</CardGroup>

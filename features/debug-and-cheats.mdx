@@ -1,0 +1,72 @@
+---
+title: "Debug and cheats"
+description: "Toggleable cheat commands for testing scenarios — open the map in combat and force a specific weather type."
+---
+
+The **Debug** tab exposes two cheat commands that the game normally blocks or controls internally. Both are toggles: clicking once enables the cheat, clicking again disables it. Both can also be bound to hotkeys from the **Hotkeys** tab.
+
+<Warning>
+  These cheats modify game state in memory. Disable all cheats and close the tool before going online. Both commands automatically clean up their state when the tool disconnects from the game process.
+</Warning>
+
+---
+
+## Enable Map in Combat
+
+Normally, Elden Ring blocks you from opening the map while enemies are aggroed. **Enable Map in Combat** removes this restriction.
+
+<Tabs>
+  <Tab title="How to use">
+    Click **Enable Map in Combat** in the Debug tab to toggle the cheat on. The button reflects the current state. Click again to restore the normal behavior.
+
+    While active, you can open the map (`G` by default on PC) at any time — mid-fight, during a boss encounter, or while being attacked.
+  </Tab>
+  <Tab title="Hotkey binding">
+    Open the **Hotkeys** tab and locate the Enable Map in Combat command in the list. Click the hotkey field and press your desired key combination to bind it.
+
+    Hotkeys let you toggle the cheat without switching focus to the debug tool window.
+  </Tab>
+</Tabs>
+
+<Note>
+  This command was originally researched by **jamesq7**. See the [project credits](https://github.com/Nordgaren/Elden-Ring-Debug-Tool#thank-you) for details.
+</Note>
+
+---
+
+## Force Weather
+
+**Force Weather** overrides the game's dynamic weather system and locks it to a specific weather type of your choosing.
+
+<Steps>
+  <Step title="Select a weather type">
+    Use the weather dropdown to select the weather type you want to force. Options correspond to the game's internal `WeatherTypes` enum values (e.g., Clear, Fog, Rain, Ash, etc.).
+  </Step>
+  <Step title="Enable the command">
+    Click **Force Weather** to activate the override. The game's weather will immediately switch to the selected type and stay there.
+  </Step>
+  <Step title="Change weather type while active">
+    While Force Weather is enabled, you can change the selected weather type in the dropdown and the game will update to match immediately — no need to toggle the command off and on.
+  </Step>
+  <Step title="Disable">
+    Click **Force Weather** again to disable the override. The game's normal weather logic resumes.
+  </Step>
+</Steps>
+
+<Info>
+  While Force Weather is active, the tool continuously writes the selected weather value to game memory on each update tick to prevent the game from reasserting its own weather state.
+</Info>
+
+<Tip>
+  Force Weather is useful for screenshot work, testing weather-dependent NPC behavior or visual effects, or eliminating weather variance during timed combat testing.
+</Tip>
+
+---
+
+## Hotkeys
+
+Both Debug commands appear in the **Hotkeys** tab under the Debug section. Binding hotkeys lets you toggle cheats from inside the game without alt-tabbing.
+
+<Note>
+  Hotkeys do not persist between sessions in the current release.
+</Note>

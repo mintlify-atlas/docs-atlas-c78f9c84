@@ -1,0 +1,107 @@
+---
+title: "Player and target"
+description: "Monitor and modify player stats and enemy stats in real time, including locking HP, FP, and stamina to fixed values."
+---
+
+The **Player** tab and **Target** tab give you live views into character data — your own and any enemy you have locked on to. Both panels support freezing stats at their current values, which is essential for controlled testing scenarios.
+
+---
+
+## Player tab
+
+The Player tab reads from the player character instance (`PlayerIns`) and updates every tick while the tab is active.
+
+### Displayed stats
+
+<CardGroup cols={2}>
+  <Card title="HP / FP / Stamina" icon="heart">
+    Current and maximum values, updated live from game memory.
+  </Card>
+  <Card title="Player name" icon="user">
+    The character's display name. Edit the field directly to rename the character in memory.
+  </Card>
+  <Card title="Clear count" icon="arrow-rotate-right">
+    The number of completed NG+ cycles. Edit this field to set the NG+ cycle directly (e.g., set to `1` to flag the character as having completed one playthrough).
+  </Card>
+  <Card title="Current animation" icon="play">
+    The animation ID the player character is currently playing.
+  </Card>
+</CardGroup>
+
+### Locking stats
+
+Each stat can be frozen at its current value by enabling the corresponding lock toggle:
+
+<AccordionGroup>
+  <Accordion title="Lock HP">
+    Captures the current HP value the moment you enable the lock, then writes that value back to memory every tick. The player becomes effectively unkillable as long as the lock is active.
+  </Accordion>
+  <Accordion title="Lock FP">
+    Freezes FP at the value present when the lock was enabled. Useful for testing builds that would otherwise exhaust their FP pool during a long fight.
+  </Accordion>
+  <Accordion title="Lock Stamina">
+    Freezes stamina at the captured value. The game will still animate stamina drain, but the value is immediately corrected each tick.
+  </Accordion>
+  <Accordion title="Lock Team">
+    Freezes the player's team type (the faction the game uses for ally/enemy determination). Useful for testing specific NPC aggro scenarios.
+  </Accordion>
+  <Accordion title="Lock Chr Type">
+    Freezes the character type value. This controls how the game classifies the player entity internally (e.g., as a player, phantom, or other type).
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  Lock toggles capture the stat value at the moment they are enabled, not the maximum. If you enable Lock HP when your HP is at 500/1500, it will lock at 500 — not full health.
+</Note>
+
+---
+
+## Target tab
+
+The Target tab displays stats for the entity the player's camera is currently locked onto. It auto-updates when you switch targets.
+
+### How targeting works
+
+- When you lock on to an enemy in-game, the tool reads `CurrentTargetHandle` to identify which entity is focused.
+- If the target's HP drops to zero, or you disengage lock-on, the panel clears.
+- Enable **Lock Target** before acquiring a target to ensure the panel latches onto the next enemy you lock on to, even before the entity is visible.
+
+### Displayed stats
+
+<CardGroup cols={2}>
+  <Card title="HP / FP / Stamina" icon="heart">
+    Current and maximum values for the targeted entity, updated live.
+  </Card>
+  <Card title="Handle (hex)" icon="hash">
+    The entity's memory handle displayed as a hexadecimal value. Useful for identifying which specific instance of a mob is targeted when multiple of the same enemy are present in an area.
+  </Card>
+  <Card title="Current animation" icon="play">
+    The animation ID currently playing on the target entity.
+  </Card>
+  <Card title="Team type" icon="users">
+    The target's faction identifier, determining aggro behavior.
+  </Card>
+</CardGroup>
+
+### Locking target stats
+
+The Target tab supports the same HP, FP, and Stamina locks as the Player tab:
+
+<Steps>
+  <Step title="Lock on to an enemy">
+    Use the in-game lock-on to focus the enemy whose stats you want to freeze.
+  </Step>
+  <Step title="Confirm the target appears">
+    The target panel should populate with the enemy's current stats and handle address.
+  </Step>
+  <Step title="Enable the lock">
+    Toggle **Lock HP**, **Lock FP**, or **Lock Stamina** as needed. The value at the moment of toggle is captured and written back every tick.
+  </Step>
+  <Step title="Lock the target (optional)">
+    Enable **Lock Target** to prevent the panel from switching to a new entity if you change in-game lock-on. This keeps the stat locks applied to the original target even if you disengage lock-on.
+  </Step>
+</Steps>
+
+<Tip>
+  Locking a boss's HP at a specific value — for example, at the threshold that triggers a second phase — lets you reliably practice phase transitions without having to fight through the entire first phase each time.
+</Tip>

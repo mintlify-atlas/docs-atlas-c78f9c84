@@ -1,97 +1,65 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Elden Ring Debug Tool"
+description: "A powerful desktop tool for testing and debugging Elden Ring mods — spawn items, edit params, manage graces, and manipulate game state in real time."
 ---
 
-## Setting up
+Elden Ring Debug Tool connects to a running Elden Ring process and gives you live control over game state. Whether you're building a mod and need to test specific items, edit params, or verify event flags, this tool lets you do it without restarting the game.
 
-Get your documentation site up and running in minutes.
+<Warning>
+  Always back up your save files before using this tool. Avoid going online after using it — restore your original saves before connecting to multiplayer to prevent bans.
+</Warning>
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
+## Get started
 
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Download the tool and install required dependencies
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Quick start" icon="rocket" href="/quickstart">
+    Connect the tool to Elden Ring and spawn your first item
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Item spawning" icon="box-open" href="/features/item-spawning">
+    Give yourself any item with custom quantity, upgrade level, and ash of war
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Param editor" icon="sliders" href="/features/params">
+    Read and edit in-memory game params live without restarting
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## Features
 
-Everything you need to create world-class documentation.
+<CardGroup cols={2}>
+  <Card title="Player & target" icon="user" href="/features/player-and-target">
+    Monitor and lock player and enemy stats like HP, FP, and stamina
+  </Card>
+  <Card title="Grace management" icon="map-location-dot" href="/features/grace-management">
+    Unlock, warp to, and manage Sites of Grace across the entire map
+  </Card>
+  <Card title="Debug & cheats" icon="bug" href="/features/debug-and-cheats">
+    Enable map in combat, force weather, and toggle debug commands
+  </Card>
+  <Card title="Event flags" icon="flag" href="/features/misc-and-events">
+    Enable, disable, and monitor game event flags by ID
+  </Card>
+</CardGroup>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+## Configuration
 
-## Need inspiration?
+<CardGroup cols={2}>
+  <Card title="Settings" icon="gear" href="/configuration/settings">
+    Configure spawn behavior, DLC visibility, and load timeouts
+  </Card>
+  <Card title="Hotkeys" icon="keyboard" href="/configuration/hotkeys">
+    Bind global keyboard shortcuts to any tool action
+  </Card>
+  <Card title="Resource files" icon="folder-open" href="/configuration/resource-files">
+    Customize item lists, param definitions, and row names
+  </Card>
+  <Card title="Advanced usage" icon="terminal" href="/advanced/advanced-usage">
+    Param pointers, regulation.bin editing, and name files
+  </Card>
+</CardGroup>
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Note>
+  Elden Ring Debug Tool requires EAC (Easy Anti-Cheat) to be disabled. Use an offline launcher such as [Luke Yui's Offline Launcher](https://www.nexusmods.com/eldenring/mods/98) before starting the game.
+</Note>

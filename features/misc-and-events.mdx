@@ -1,0 +1,103 @@
+---
+title: "Misc and event flags"
+description: "Check, set, and monitor game event flags by ID. Also covers the Gestures and Face tabs."
+---
+
+The **Misc** tab gives you direct access to Elden Ring's event flag system — the boolean and multi-bit values that gate story progression, item pickups, NPC states, door unlocks, and almost everything else that changes permanently in the world.
+
+---
+
+## What are event flags?
+
+Event flags are integer-addressed boolean (or multi-bit) values stored in game memory and in your save file. When you pick up an item, kill a boss, exhaust an NPC's dialogue, or open a fog gate, the game sets or clears one or more event flags to record that it happened.
+
+Flags are identified by a numeric ID — for example, the flag that marks Margit as defeated has a specific ID that the game checks before deciding whether to spawn him. By reading and writing these flags directly, you can simulate arbitrary game states without playing through the content.
+
+<Info>
+  The game also uses multi-bit event flags (wider than 1 bit) to store small counters and state machines. The watch list supports these by letting you specify a bit width greater than 1.
+</Info>
+
+---
+
+## Checking and toggling flags
+
+<Steps>
+  <Step title="Enter the flag ID">
+    Type the numeric event flag ID into the **Flag ID** field. IDs are decimal integers.
+  </Step>
+  <Step title="Check the current state">
+    Click **Check Flag** to read the current value of the flag from game memory. The result (`true`/`false`, or a numeric value for multi-bit flags) is displayed next to the field.
+  </Step>
+  <Step title="Set or clear the flag">
+    Click **Enable Flag** to set the flag to true (1), or **Disable Flag** to clear it to false (0). The change takes effect immediately in game memory.
+  </Step>
+</Steps>
+
+<Warning>
+  Enabling flags out of sequence can break questlines or story states in ways that are difficult to reverse. If you are testing a specific scenario, note the flag IDs you change so you can revert them afterward.
+</Warning>
+
+---
+
+## Event Watch list
+
+The watch list lets you monitor a set of flags in real time. Add any flag you want to track, give it a human-readable label, and it will appear in the list with its current value.
+
+### Adding a watch entry
+
+<Steps>
+  <Step title="Enter the flag ID">
+    Type the flag's numeric ID into the **Watch Flag** field.
+  </Step>
+  <Step title="Set the bit width">
+    Set the **Bits** field to `1` for a boolean flag. For multi-bit flags, enter the number of bits wide the value is (e.g., `3` for a value that can range from 0 to 7).
+  </Step>
+  <Step title="Add a description (optional)">
+    Type a human-readable name or note in the **Description** field. This label appears in the watch list and makes it easy to identify the flag at a glance.
+  </Step>
+  <Step title="Add to the list">
+    Click **Add** to add the entry to the watch list.
+  </Step>
+</Steps>
+
+To remove an entry, select it in the watch list and click **Remove**.
+
+### Persistence
+
+The watch list is saved to `Resources/WatchList.txt` as a JSON array whenever an entry is added or removed, or when an entry's description or bit width changes. It loads automatically the next time the tool starts.
+
+```
+Resources/WatchList.txt
+```
+
+<Tip>
+  Build a watch list for the specific questline or system you are testing — boss kill flags, NPC conversation flags, map piece pickup flags — so you can see the state of the entire system at a glance without checking each flag individually.
+</Tip>
+
+---
+
+## Gestures tab
+
+The **Gestures** tab lists every gesture available in the game. Each gesture has a checkbox showing whether it is currently enabled for your character. Check or uncheck a gesture to enable or disable it in game memory immediately.
+
+- Gestures are loaded from game memory when the tool connects.
+- The list is filtered based on your DLC entitlements — for example, only one variant of the pre-order gesture is shown depending on which pre-order bonus your account has.
+- Shadow of the Erdtree pre-order gestures are handled the same way.
+- Filter by name using the search box to quickly find a specific gesture.
+
+<Note>
+  The gesture list automatically removes duplicate pre-order gesture variants — only the appropriate one for your account is shown.
+</Note>
+
+---
+
+## Face tab
+
+The **Face** tab reads the player character's appearance (face) data from game memory and displays it as a hex byte string.
+
+- The byte array is read from `PlayerGameData` and updates every tick while the tab is active.
+- Click **Save Face Data** to export the face data for use outside the tool.
+
+<Info>
+  Face data is the raw binary blob the game stores for character appearance. This is useful for modders working on preset systems or appearance editors who need access to the raw data format.
+</Info>

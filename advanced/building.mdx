@@ -1,0 +1,59 @@
+---
+title: "Building from source"
+description: "How to compile Elden Ring Debug Tool from the GitHub repository."
+---
+
+## Prerequisites
+
+- [.NET 6 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/6.0) (x64)
+- Visual Studio 2022 or any IDE with .NET 6 WPF support (e.g., Rider)
+- Git (for cloning and initializing submodules)
+
+## Clone and initialize
+
+```bash
+git clone https://github.com/Nordgaren/Elden-Ring-Debug-Tool.git
+cd Elden-Ring-Debug-Tool
+git submodule update --init --recursive
+```
+
+<Warning>
+  The `src/Erd-Tools/` directory is a Git submodule. If you skip `git submodule update --init --recursive`, the build will fail because the core library is missing.
+</Warning>
+
+## Solution structure
+
+| Project | Description |
+|---|---|
+| `Elden-Ring-Debug-Tool-WPF` | WPF UI layer — views, styles, controls |
+| `Elden-Ring-Debug-Tool-ViewModels` | MVVM view models and commands |
+| `Erd-Tools` | Core hooking library (submodule) |
+
+Open `Elden Ring Debug Tool.sln` in Visual Studio to build and run in debug mode.
+
+## Publish a release build
+
+To produce the final distributable output, run this command from the repository root:
+
+```bash
+dotnet publish '.\src\Elden-Ring-Debug-Tool-WPF\Elden-Ring-Debug-Tool-WPF.csproj' -c Release /p:PublishProfile=FolderProfile
+```
+
+The output is written to the folder configured in `FolderProfile.pubxml` inside the WPF project's `Properties/PublishProfiles/` directory.
+
+<Note>
+  The publish profile bundles all required assets including the `Resources/` directory. The resulting folder is self-contained and ready to distribute as a zip.
+</Note>
+
+## Libraries used
+
+The tool depends on several open-source libraries:
+
+| Library | Purpose | Author |
+|---|---|---|
+| [ErdTools](https://github.com/Nordgaren/Erd-Tools) | Core Elden Ring hooking and memory reading | Nordgaren |
+| [SoulsFormats](https://github.com/JKAnderson/SoulsFormats) | Reading FromSoftware file formats | TKGP |
+| [PropertyHook](https://github.com/Nordgaren/PropertyHook) | Process memory hooking (forked) | TKGP / Nordgaren |
+| [Octokit.net](https://github.com/octokit/octokit.net) | GitHub releases API for update checks | Octokit team |
+| [GlobalHotkeys](https://github.com/mrousavy/Hotkeys) | Global hotkey registration | Marc Rousavy |
+| [SettingsProviders](https://github.com/Bluegrams/SettingsProviders) | Portable JSON settings storage | Bluegrams |

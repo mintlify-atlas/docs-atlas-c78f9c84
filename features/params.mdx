@@ -1,0 +1,95 @@
+---
+title: "Param editor"
+description: "Read and edit in-memory game params — weapons, spells, enemies, SpEffects, and more — with changes taking effect immediately."
+---
+
+Params are the primary data tables Elden Ring uses to define game behavior. Every weapon's damage values, every spell's FP cost, every enemy's HP pool, and every SpEffect's behavior is stored in a param. The debug tool reads these tables directly from game memory and lets you modify them live.
+
+<Info>
+  Param changes are in-memory only until you explicitly save them. Restarting the game or reloading a save will revert all edits unless you have exported the param to disk.
+</Info>
+
+## How params work
+
+When the game launches it loads its param data into memory. The debug tool hooks into this memory and reads the same structures the game uses. This means:
+
+- Changes take effect **immediately** — no game restart needed.
+- Params revert to their original state when the game process exits.
+- You can reset any param back to the values that were in memory at the time the tool attached.
+
+---
+
+## Using the Param tab
+
+<Steps>
+  <Step title="Select a param">
+    The left-hand list shows all loaded params. Click a param name to select it. The row list on the right populates asynchronously — for large params this takes a moment, but the UI remains responsive.
+  </Step>
+  <Step title="Find a row">
+    Use the row search box to filter by **row name** or **row ID**. For example, type `Uchigatana` to jump to the katana entry, or type the numeric ID directly.
+  </Step>
+  <Step title="Select a row">
+    Click a row to load its fields in the field panel below.
+  </Step>
+  <Step title="Find a field">
+    Use the field search box to filter by **internal name**, **display name**, or **current value**.
+  </Step>
+  <Step title="Edit a field">
+    Click a field value to edit it. The change is written to game memory immediately. No confirmation step — the game sees the new value on the next frame.
+  </Step>
+</Steps>
+
+### Field search
+
+The field filter matches against three things simultaneously:
+
+| Match target    | Example input       |
+| --------------- | ------------------- |
+| Internal name   | `correctAgility`    |
+| Display name    | `Agility Correction`|
+| Current value   | `100`               |
+
+---
+
+## Saving params to disk
+
+Click **Save Param** to write the current in-memory state of the selected param to disk using the game's own built-in save function. Saved files are placed in a `capture\param\` folder inside the Elden Ring game directory (one level up from the game executable).
+
+<Tip>
+  After saving, you can drag and drop your `regulation.bin` onto the debug tool's executable to decrypt it. Rename the exported param file to match the correct capitalization, unpack the regulation with [Yabber](https://github.com/JKAnderson/Yabber/releases), replace the param file, and repack. Re-encryption is optional — the game accepts unencrypted regulation files.
+</Tip>
+
+You can also click **Open Folder** to open the param capture directory directly in Windows Explorer.
+
+---
+
+## Resetting a param
+
+Click **Reset Param** to revert the selected param to the values that were in memory when the debug tool first attached to the game. This is useful after making experimental edits you want to undo without restarting the game.
+
+<Warning>
+  Reset Param restores the values from when the tool attached — not the values from the game's original files if the game itself had already modified them (e.g., through NPC scripts or events).
+</Warning>
+
+---
+
+## String values
+
+For params that reference localized strings (such as item names in `EquipParamWeapon`), the tool reads the string data directly from game memory when it is available. If no in-memory string exists for a row, it falls back to the resource files bundled with the tool.
+
+---
+
+## Adding params and row names
+
+The tool only loads params that have both a `.def` file and a pointer entry:
+
+<CardGroup cols={2}>
+  <Card title="Param definition (.xml)" icon="file-code">
+    Must be present at `Resources/Params/Defs/<ParamName>.xml`. Defines the field layout and types for the param.
+  </Card>
+  <Card title="Pointer entry" icon="link">
+    Must be present in one of the files under `Resources/Params/Pointers/`. Format: `Offset:Name`. For params with a shared def, use `Offset:Name:ParamDefName`.
+  </Card>
+</CardGroup>
+
+To add custom row names, create a file at `Resources/Params/Names/<ParamName>.txt` with one `ID:Name` pair per line. Rows without an entry default to displaying their numeric ID.
